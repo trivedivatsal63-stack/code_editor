@@ -1,0 +1,10 @@
+src/**
+webview-ui/**
+test/**
+tsconfig.json
+esbuild.js
+.gitignore
+**/*.map
+node_modules/**/*.md
+node_modules/**/test/**
+node_modules/**/deps/**

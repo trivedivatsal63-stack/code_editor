@@ -1,0 +1,18 @@
+{
+  "name": "hermes-ide",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Hermes IDE — VSCodium with OpenCode as the coding brain and a persistent memory engine",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "build:packages": "npm run build -w @hermes-ide/opencode-bridge -w @hermes-ide/memory",
+    "build:extension": "npm run build:packages && npm run build -w hermes-ide",
+    "test:extension": "npm run build:extension && node apps/vscode-extension/test/runTests.js"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.3"
+  }
+}

@@ -1,0 +1,17 @@
+node_modules/
+build/
+dist/
+out/
+*.log
+.DS_Store
+.vscode/
+
+.claude/settings.local.json
+
+.scratch/
+
+*.vsix
+vsix-stage/
+vsix-unpack/
+
+*.js.map

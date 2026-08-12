@@ -1,0 +1,54 @@
+{
+  "name": "hermes-ide",
+  "displayName": "Hermes IDE",
+  "description": "OpenCode as the coding brain, with persistent project/chat/user memory",
+  "version": "0.1.0",
+  "private": true,
+  "publisher": "hermes-ide",
+  "engines": {
+    "vscode": "^1.125.0"
+  },
+  "categories": ["Other"],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "hermesIde",
+          "title": "Hermes IDE",
+          "icon": "media/icon.svg"
+        }
+      ]
+    },
+    "views": {
+      "hermesIde": [
+        {
+          "type": "webview",
+          "id": "hermesIde.chatView",
+          "name": "Chat"
+        },
+        {
+          "type": "webview",
+          "id": "hermesIde.memoryView",
+          "name": "Memory"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "build": "node esbuild.js",
+    "watch": "node esbuild.js --watch",
+    "package": "npx --yes @vscode/vsce package --no-dependencies -o hermes-ide.vsix"
+  },
+  "dependencies": {
+    "@hermes-ide/memory": "*",
+    "@hermes-ide/opencode-bridge": "*"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "@types/vscode": "^1.125.0",
+    "@vscode/test-electron": "^3.1.0",
+    "esbuild": "^0.28.2",
+    "typescript": "^5.9.3"
+  }
+}

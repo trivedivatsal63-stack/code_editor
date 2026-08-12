@@ -1,0 +1,114 @@
+body {
+  font-family: var(--vscode-font-family);
+  font-size: var(--vscode-font-size);
+  color: var(--vscode-foreground);
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+}
+
+.status {
+  padding: 6px 10px;
+  font-size: 11px;
+  color: var(--vscode-descriptionForeground);
+  border-bottom: 1px solid var(--vscode-widget-border, transparent);
+}
+
+.messages {
+  flex: 1;
+  overflow-y: auto;
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.message {
+  padding: 6px 8px;
+  border-radius: 4px;
+  white-space: pre-wrap;
+  word-break: break-word;
+  font-size: 13px;
+}
+
+.message.user {
+  background: var(--vscode-badge-background);
+  color: var(--vscode-badge-foreground);
+  align-self: flex-end;
+  max-width: 90%;
+}
+
+.message.assistant {
+  background: var(--vscode-editorWidget-background, var(--vscode-sideBar-background));
+  align-self: flex-start;
+  max-width: 90%;
+}
+
+.message.error {
+  color: var(--vscode-errorForeground);
+}
+
+.input-row {
+  display: flex;
+  gap: 6px;
+  padding: 8px;
+  border-top: 1px solid var(--vscode-widget-border, transparent);
+}
+
+textarea {
+  flex: 1;
+  resize: none;
+  background: var(--vscode-input-background);
+  color: var(--vscode-input-foreground);
+  border: 1px solid var(--vscode-input-border, transparent);
+  border-radius: 2px;
+  padding: 4px 6px;
+  font-family: inherit;
+}
+
+button {
+  background: var(--vscode-button-background);
+  color: var(--vscode-button-foreground);
+  border: none;
+  border-radius: 2px;
+  padding: 4px 10px;
+  cursor: pointer;
+}
+
+button:hover {
+  background: var(--vscode-button-hoverBackground);
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+section {
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--vscode-widget-border, transparent);
+}
+
+section h4 {
+  margin: 0 0 6px;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--vscode-descriptionForeground);
+}
+
+.empty {
+  color: var(--vscode-descriptionForeground);
+  font-size: 12px;
+}
+
+.item {
+  font-size: 12px;
+  padding: 2px 0;
+}
+
+.item .key {
+  color: var(--vscode-symbolIcon-variableForeground, var(--vscode-textLink-foreground));
+}
